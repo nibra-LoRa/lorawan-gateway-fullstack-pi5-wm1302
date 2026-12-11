@@ -1,5 +1,7 @@
 # LoRaWAN Full-Stack Gateway (Raspberry Pi 5 + Seeed WM1302)
 
+> **Work in Progress (December 2026):** This repository is actively being organized, translated, and refined. Some configuration examples and step-by-step guides in `docs/` are still being uploaded and reviewed.
+
 A complete, self-hosted LoRaWAN gateway and IoT telemetry stack running on **Raspberry Pi 5** with a **Seeed WM1302** concentrator module. The project covers everything from low-level SPI radio packet forwarding to network management, time-series data storage, real-time dashboards, boot resilience, and virtual/hardware end-to-end validation.
 
 ## Architecture & Data Pipeline
