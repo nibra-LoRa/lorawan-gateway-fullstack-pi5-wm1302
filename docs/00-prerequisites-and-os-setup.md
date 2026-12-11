@@ -157,5 +157,5 @@ This setup turns the Raspberry Pi 5 (8 GB) from a simple development board into 
 
 ### Connectors, Pinout & OS Flashing
 
-- 40-pin GPIO reference (`5.jpg`)
+- 40-pin GPIO reference (`assets/5.jpg`)
 - Raspberry Pi OS Lite (64-bit) flashing summary in Raspberry Pi Imager (`6.jpg`)
