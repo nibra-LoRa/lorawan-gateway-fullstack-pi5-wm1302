@@ -155,7 +155,12 @@ This setup turns the Raspberry Pi 5 (8 GB) from a simple development board into 
 - **Edge computing & development:** Ideal environment for testing CI/CD pipelines, local databases (PostgreSQL, InfluxDB), or computer vision applications without read/write latency.
 - **Full-Stack Gateway:** Paired with a LoRaWAN concentrator, the Raspberry Pi 5 does not merely forward packets to an external server (such as The Things Network), but internally handles the entire data acquisition, decoding, historical storage, and visualization chain.
 
-### Connectors, Pinout & OS Flashing
+### Connectors, Pinout
 
-- 40-pin GPIO reference (`assets/5.jpg`)
-- Raspberry Pi OS Lite (64-bit) flashing summary in Raspberry Pi Imager (`6.jpg`)
+- Raspberry Pi 5 connectors:
+
+![4Raspberry Pi 5 connectors](assets/5.jpg)
+
+- Raspberry Pi 5 Pinout:
+
+![Raspberry Pi 5 Pinout](assets/6.jpg)
