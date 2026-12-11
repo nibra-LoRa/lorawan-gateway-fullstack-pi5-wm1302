@@ -65,6 +65,7 @@ lorawan-gateway-fullstack-pi5/
 │   └── codecs/
 │       └── sim-env-sensor-decoder.js
 └── docs/
+    ├── 00-prerequisites-and-os-setup.md
     ├── 01-hardware-and-packet-forwarder.md
     ├── 02-chirpstack-docker-setup.md
     ├── 03-influxdb-telegraf-grafana.md
@@ -80,8 +81,10 @@ lorawan-gateway-fullstack-pi5/
 
 Follow the step-by-step guides inside the `docs/` directory:
 
+0. **Prerequisites & OS Setup** (`docs/00-prerequisites-and-os-setup.md`)
+   System updates, SSH/network setup, SPI interface activation, and base dependencies on Raspberry Pi 5.
 1. **Hardware Setup & Packet Forwarder** (`docs/01-hardware-and-packet-forwarder.md`)
-   SPI configuration, `libgpiod` / `sx1302_hal` compilation, reset pin script, and Semtech UDP forwarder setup.
+   `libgpiod` / `sx1302_hal` compilation, reset pin script, and Semtech UDP forwarder setup.
 2. **ChirpStack v4 Docker Stack** (`docs/02-chirpstack-docker-setup.md`)
    Deploying ChirpStack, Gateway Bridge, Mosquitto, PostgreSQL, and Redis via Docker Compose, plus registering the physical gateway.
 3. **Historical Storage & Visualization** (`docs/03-influxdb-telegraf-grafana.md`)
