@@ -110,7 +110,7 @@ While reception is multi-channel and parallel, transmission works with an asymme
 
 - Seeed Studio SenseCAP M1 V1.1 HAT with WM1302 (SPI)
 
-![Seeed Studio SenseCAP M1 V1.1 HAT with WM1302 (SPI)](assets/SenseCAP%20M1%20V1.1$20HAT.jpg)
+![Seeed Studio SenseCAP M1 V1.1 HAT with WM1302 (SPI)](assets/SenseCAP%20M1%20V1.1%20HAT.jpg)
 
 ### 8. Warning: Antenna Connector on the HAT Is RP-SMA Female
 
