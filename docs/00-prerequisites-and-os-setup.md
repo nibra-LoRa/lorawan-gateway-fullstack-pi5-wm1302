@@ -100,12 +100,17 @@ While reception is multi-channel and parallel, transmission works with an asymme
 
 ### 6. Integrated Architectural Diagram
 
-*See attached diagram (`1.jpg`).*
+![Integrated Architectural Diagram](assets/Architectural%20Diagram.jpg)
 
 ### 7. WM1302 LoRaWAN Concentrator & SenseCAP M1 V1.1 HAT
 
-- Seeed Studio WM1302 LoRaWAN Concentrator (`2.jpg`)
-- Seeed Studio SenseCAP M1 V1.1 HAT with WM1302 (SPI) (`3.jpg`)
+- Seeed Studio WM1302 LoRaWAN Concentrator
+
+![Seeed Studio WM1302 LoRaWAN Concentrator](assets/WM1302%20Concentratore%20LoRaWAN.jpg)
+
+- Seeed Studio SenseCAP M1 V1.1 HAT with WM1302 (SPI)
+
+![Seeed Studio SenseCAP M1 V1.1 HAT with WM1302 (SPI)](assets/SenseCAP%20M1%20V1.1$20HAT.jpg)
 
 ### 8. Warning: Antenna Connector on the HAT Is RP-SMA Female
 
@@ -114,7 +119,9 @@ On the WM1302 board, the RF connector on the module is a U.FL (micro-coaxial), w
 To connect a standard 868 MHz whip antenna with an SMA male connector to this RP-SMA female connector, we will need an adapter:
 - **RP-SMA male → SMA female** (or a short panel-mount RP-SMA male → SMA female coaxial pigtail cable, so as not to put mechanical stress on the PCB connector).
 
-*See connector comparison diagram (`4.jpg`).*
+*Connector comparison diagram:
+
+![Connector comparison diagram](assets/rp-SMA%20connectors.jpg)
 
 ---
 
@@ -159,8 +166,8 @@ This setup turns the Raspberry Pi 5 (8 GB) from a simple development board into 
 
 - Raspberry Pi 5 connectors:
 
-![4Raspberry Pi 5 connectors](assets/5.jpg)
+![Raspberry Pi 5 connectors](assets/PI5%20Connectors.jpg)
 
 - Raspberry Pi 5 Pinout:
 
-![Raspberry Pi 5 Pinout](assets/6.jpg)
+![Raspberry Pi 5 Pinout](assets/PI5%20pinout.jpg)
