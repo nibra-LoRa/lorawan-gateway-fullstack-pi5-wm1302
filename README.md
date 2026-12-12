@@ -108,13 +108,17 @@ lorawan-gateway-fullstack-pi5/
 
 ---
 
-## Configuration Files (`configs/`)
+## Configuration Files (`configs/`) & Live Pi 5 Paths
 
-- **`configs/chirpstack-stack/docker-compose.example.yml`:** Docker Compose template for the ChirpStack v4, MQTT, InfluxDB v2, Telegraf, and Grafana stack.
-- **`configs/chirpstack-stack/telegraf/telegraf.example.conf`:** Telegraf configuration subscribing to ChirpStack MQTT application events and writing metrics to InfluxDB v2.
-- **`configs/lwn-simulator/Dockerfile` & `configs/lwn-simulator/docker-compose.yml`:** Isolated ARM64 container build and compose setup for LWN-Simulator.
-- **`configs/systemd/lora-pkt-fwd.service`:** `systemd` service unit for running and supervising the LoRa packet forwarder.
-- **`configs/codecs/sim-env-sensor-decoder.js`:** Payload decoder function for parsing sensor telemetry in ChirpStack.
+The files in `configs/` serve as sanitized repository templates corresponding to the live configuration paths on the Raspberry Pi 5:
+
+- **`configs/chirpstack-stack/docker-compose.example.yml`** *(Pi 5: `/chirpstack-docker/docker-compose.yml`)* — Docker Compose template for the ChirpStack v4, Gateway Bridge, Mosquitto, PostgreSQL, Redis, InfluxDB v2, Telegraf, and Grafana stack.
+- **`configs/chirpstack-stack/telegraf/telegraf.example.conf`** *(Pi 5: `/chirpstack-docker/configuration/telegraf/telegraf.conf`)* — Telegraf configuration subscribing to ChirpStack MQTT application events and writing metrics to InfluxDB v2.
+- **`configs/packet-forwarder/global_conf.json`** *(Pi 5: `/sx1302_hal/packet_forwarder/global_conf.json`)* — Semtech UDP packet forwarder configuration for EU868 with Seeed WM1302 (SPI, SX1302 + dual SX1250) pointing to the local ChirpStack Gateway Bridge (`127.0.0.1:1700`).
+- **`configs/scripts/reset_lgw.sh`** *(Pi 5: `/sx1302_hal/packet_forwarder/reset_lgw.sh`)* — GPIO reset and enable helper script (`libgpiod`) for the Seeed WM1302 concentrator on Raspberry Pi 5 (`start` / `stop` / `status`).
+- **`configs/systemd/lora-pkt-fwd.service`** *(Pi 5: `/etc/systemd/system/lora-pkt-fwd.service`)* — `systemd` service unit for running and supervising `lora_pkt_fwd` in `/sx1302_hal/packet_forwarder` with pre-start and post-stop GPIO reset hooks.
+- **`configs/lwn-simulator/Dockerfile` & `configs/lwn-simulator/docker-compose.yml`** — Isolated ARM64 container build and compose setup for LWN-Simulator connected to the ChirpStack Docker network.
+- **`configs/codecs/sim-env-sensor-decoder.js`** — ChirpStack v4 JavaScript uplink payload decoder for LWN-Simulator environmental telemetry (`temperature` and `pressure`).
 
 > **Security & Lab Defaults Notice:** Sample IP addresses, passwords, API tokens, and keys in `.example` files are local lab placeholders. Always replace default credentials, tokens, and network settings with strong secrets before production or exposed use.
 
