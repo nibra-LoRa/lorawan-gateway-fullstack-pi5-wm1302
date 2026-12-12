@@ -18,6 +18,36 @@ Wants=network-online.target
 Type=simple
 User=nibra
 Group=nibra
+WorkingDirectory=/sx1302_hal/packet_forwarder
+ExecStartPre=/sx1302_hal/packet_forwarder/reset_lgw.sh start
+ExecStart=/sx1302_hal/packet_forwarder/lora_pkt_fwd -c /sx1302_hal/packet_forwarder/global_conf.json
+ExecStopPost=/sx1302_hal/packet_forwarder/reset_lgw.sh stop
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target# ============================================================================
+# Project:     LoRaWAN Full-Stack Gateway (Raspberry Pi 5 + Seeed WM1302)
+# File:        configs/systemd/lora-pkt-fwd.service
+# Description: systemd unit for the LoRa packet forwarder (lora_pkt_fwd)
+#              with WM1302 reset pin start/stop scripts and journald logging
+# Author:      nibra-lora
+# Website:     https://sites.google.com/view/lora-lorawan/home-page
+# Release:     v1.0 (December 2026)
+# License:     MIT
+# ============================================================================
+
+[Unit]
+Description=LoRa Packet Forwarder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nibra
+Group=nibra
 WorkingDirectory=/home/nibra/sx1302_hal/packet_forwarder
 ExecStartPre=/home/nibra/sx1302_hal/packet_forwarder/reset_lgw.sh start
 ExecStart=/home/nibra/sx1302_hal/packet_forwarder/lora_pkt_fwd -c /home/nibra/sx1302_hal/packet_forwarder/global_conf.json
