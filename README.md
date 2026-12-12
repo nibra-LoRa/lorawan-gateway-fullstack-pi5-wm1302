@@ -93,13 +93,17 @@ lorawan-gateway-fullstack-pi5/
     │   ├── docker-compose.example.yml
     │   └── telegraf/
     │       └── telegraf.example.conf
+    ├── codecs/
+    │   └── sim-env-sensor-decoder.js
     ├── lwn-simulator/
     │   ├── Dockerfile
     │   └── docker-compose.yml
-    ├── systemd/
-    │   └── lora-pkt-fwd.service
-    └── codecs/
-        └── sim-env-sensor-decoder.js
+    ├── packet-forwarder/
+    │   └── global_conf.json
+    ├── scripts/
+    │   └── reset_lgw.sh
+    └── systemd/
+        └── lora-pkt-fwd.service
 ```
 
 ---
