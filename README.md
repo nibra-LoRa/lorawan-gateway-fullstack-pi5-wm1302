@@ -1,8 +1,8 @@
 # LoRaWAN Full-Stack Gateway (Raspberry Pi 5 + Seeed WM1302)
 
-> **Work in Progress (December 2026):** This repository is maintained as a technical companion to the main project website. Configuration files, gallery photos, and reference notes are being structured and updated progressively.
+> **Work in Progress (December 2026):** This repository is maintained as a lightweight technical companion to the main project website. Configuration files, gallery photos, and reference notes are being organized and updated progressively.
 
-For complete articles, step-by-step walkthroughs, Italian guides, and additional LoRa/LoRaWAN resources, visit the main website: **[YOUR_WEBSITE_URL]**
+**Italian Content & Main Website:** All full articles, Italian guides, and additional LoRa/LoRaWAN resources are already published on the main website — visit the Italian home / main site here: **[YOUR_ITALIAN_HOME_URL]** (Main site: **[YOUR_WEBSITE_URL]**). Instead of duplicating full guides inside this repository, the sections below link directly to the corresponding website pages.
 
 ---
 
@@ -50,20 +50,18 @@ ChirpStack Gateway Bridge ──► Mosquitto MQTT (:1883) ──► ChirpStack 
 
 ---
 
-## Website Guide Structure (Parts 1, 2 & 3 — Phases 0 to 10)
+## Website Guide Links (Parts 1, 2 & 3 — Phases 0 to 10)
 
-The full project write-up on the website is divided into **three main pages** covering **Phases 0 through 10**:
+Full step-by-step documentation is hosted on the website rather than duplicated here. Use the links below to jump directly to each part and phase:
 
 ### Part 1: Phases 0–2 — Hardware Selection, OS/SPI Setup & ChirpStack v4 Stack
-**Website Link:** **[YOUR_PART_1_URL]**
-
+- **Page Link:** **[YOUR_PART_1_URL]**
 - **Phase 0 — Hardware Analysis & Selection:** Raspberry Pi 5 (8 GB) vs. RAM/storage/power/cooling choices, NVMe SSD vs. microSD reliability, Seeed WM1302 (SX1302 + dual SX1250, EU868) datasheet notes, and RP-SMA female connector awareness.
 - **Phase 1 — Hardware Assembly & Packet Forwarder:** Physical assembly, SPI interface enablement, reset pin script, and packet forwarder (`lora_pkt_fwd`) setup and verification.
 - **Phase 2 — ChirpStack v4 Docker Stack:** Deploying ChirpStack v4, Gateway Bridge, Mosquitto, PostgreSQL, and Redis via Docker Compose, plus gateway provisioning and initial checks.
 
 ### Part 2: Phases 3–7 — Telemetry Pipeline, Resilience, Tailscale & LWN-Simulator
-**Website Link:** **[YOUR_PART_2_URL]**
-
+- **Page Link:** **[YOUR_PART_2_URL]**
 - **Phase 3 — InfluxDB v2, Telegraf & Grafana:** Adding time-series storage, MQTT-to-InfluxDB ingestion with Telegraf, payload decoding, and Grafana dashboards.
 - **Phase 4 — Boot Resilience & Service Management:** Configuring Docker restart policies (`unless-stopped`) and `systemd` units so services recover automatically after power loss or reboots.
 - **Phase 5 — Remote Access with Tailscale:** Setting up Tailscale for secure remote connectivity, diagnostics, and management.
@@ -71,8 +69,7 @@ The full project write-up on the website is divided into **three main pages** co
 - **Phase 7 — Backup & Maintenance Workflows:** Backing up configurations, volumes, and project files (e.g., SFTP / archive routines).
 
 ### Part 3: Phases 8–10 — End-to-End Real Node Validation, Tuning & Field Scaling
-**Website Link:** **[YOUR_PART_3_URL]**
-
+- **Page Link:** **[YOUR_PART_3_URL]**
 - **Phase 8 — End-to-End Real Hardware Test:** Over-the-air validation using a real **TTGO T3 v1.6 + BMP280** node, inspecting radio/packet logs, MQTT JSON payloads, and live Grafana telemetry.
 - **Phase 9 — RF & Antenna Pairing (6-Element Collinear v2.1):** Pairing the gateway with the 6-element wire collinear antenna with phasing coils for the 868 MHz ISM band (v2.1) on a tripod, connectors/adapters, and placement considerations.
 - **Phase 10 — Operational Hardening, Monitoring & Next Steps:** Ongoing health checks, log/metric monitoring, security hygiene (replacing lab defaults), and future expansion ideas.
@@ -104,8 +101,6 @@ lorawan-gateway-fullstack-pi5/
     └── codecs/
         └── sim-env-sensor-decoder.js
 ```
-
-*(Note: You can also keep any additional reference notes or diagrams inside `assets/` or `docs/` as needed while keeping the repository focused as a companion to the website.)*
 
 ---
 
