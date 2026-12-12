@@ -2,7 +2,7 @@
 
 > **Work in Progress (December 2026):** This repository is maintained as a lightweight technical companion to the main project website. Configuration files, gallery photos, and reference notes are being organized and updated progressively.
 
-**Italian Content & Main Website:** All full articles, Italian guides, and additional LoRa/LoRaWAN resources are already published on the main website — visit the Italian home / main site here: **[YOUR_ITALIAN_HOME_URL]** (Main site: **[YOUR_WEBSITE_URL]**). Instead of duplicating full guides inside this repository, the sections below link directly to the corresponding website pages.
+**Italian Content & Main Website:** All full articles, Italian guides, and additional LoRa/LoRaWAN resources are already published on the main website — visit the Italian home / main site here: **https://sites.google.com/view/lora-lorawan/lora-lorawan_1** (Main site: **https://sites.google.com/view/lora-lorawan/home-page**). Instead of duplicating full guides inside this repository, the sections below link directly to the corresponding website pages.
 
 ---
 
@@ -55,13 +55,13 @@ ChirpStack Gateway Bridge ──► Mosquitto MQTT (:1883) ──► ChirpStack 
 Full step-by-step documentation is hosted on the website rather than duplicated here. Use the links below to jump directly to each part and phase:
 
 ### Part 1: Phases 0–2 — Hardware Selection, OS/SPI Setup & ChirpStack v4 Stack
-- **Page Link:** **[YOUR_PART_1_URL]**
+- **Page Link:** **https://sites.google.com/view/lora-lorawan/lora-lorawan/lorawan-gateway-part-1**
 - **Phase 0 — Hardware Analysis & Selection:** Raspberry Pi 5 (8 GB) vs. RAM/storage/power/cooling choices, NVMe SSD vs. microSD reliability, Seeed WM1302 (SX1302 + dual SX1250, EU868) datasheet notes, and RP-SMA female connector awareness.
 - **Phase 1 — Hardware Assembly & Packet Forwarder:** Physical assembly, SPI interface enablement, reset pin script, and packet forwarder (`lora_pkt_fwd`) setup and verification.
 - **Phase 2 — ChirpStack v4 Docker Stack:** Deploying ChirpStack v4, Gateway Bridge, Mosquitto, PostgreSQL, and Redis via Docker Compose, plus gateway provisioning and initial checks.
 
 ### Part 2: Phases 3–7 — Telemetry Pipeline, Resilience, Tailscale & LWN-Simulator
-- **Page Link:** **[YOUR_PART_2_URL]**
+- **Page Link:** **https://sites.google.com/view/lora-lorawan/lora-lorawan/lorawan-gateway-part-2**
 - **Phase 3 — InfluxDB v2, Telegraf & Grafana:** Adding time-series storage, MQTT-to-InfluxDB ingestion with Telegraf, payload decoding, and Grafana dashboards.
 - **Phase 4 — Boot Resilience & Service Management:** Configuring Docker restart policies (`unless-stopped`) and `systemd` units so services recover automatically after power loss or reboots.
 - **Phase 5 — Remote Access with Tailscale:** Setting up Tailscale for secure remote connectivity, diagnostics, and management.
@@ -69,7 +69,7 @@ Full step-by-step documentation is hosted on the website rather than duplicated 
 - **Phase 7 — Backup & Maintenance Workflows:** Backing up configurations, volumes, and project files (e.g., SFTP / archive routines).
 
 ### Part 3: Phases 8–10 — End-to-End Real Node Validation, Tuning & Field Scaling
-- **Page Link:** **[YOUR_PART_3_URL]**
+- **Page Link:** **https://sites.google.com/view/lora-lorawan/lora-lorawan/lorawan-gateway-part-3**
 - **Phase 8 — End-to-End Real Hardware Test:** Over-the-air validation using a real **TTGO T3 v1.6 + BMP280** node, inspecting radio/packet logs, MQTT JSON payloads, and live Grafana telemetry.
 - **Phase 9 — RF & Antenna Pairing (6-Element Collinear v2.1):** Pairing the gateway with the 6-element wire collinear antenna with phasing coils for the 868 MHz ISM band (v2.1) on a tripod, connectors/adapters, and placement considerations.
 - **Phase 10 — Operational Hardening, Monitoring & Next Steps:** Ongoing health checks, log/metric monitoring, security hygiene (replacing lab defaults), and future expansion ideas.
@@ -120,13 +120,23 @@ lorawan-gateway-fullstack-pi5/
 
 ### Gateway LoRaWAN Full-Stack (Raspberry Pi 5 + Seeed WM1302)
 
-- **Gateway Setup — View 1:** `![Gateway LoRaWAN Full-Stack View 1](assets/gateway-01.jpg)`
-- **Gateway Setup — View 2:** `![Gateway LoRaWAN Full-Stack View 2](assets/gateway-02.jpg)`
+- **Gateway Setup — View 1:**
+
+![Gateway LoRaWAN Full-Stack View 1](assets/gateway-01.jpg)
+
+- **Gateway Setup — View 2:**
+
+![Gateway LoRaWAN Full-Stack View 2](assets/gateway-02.jpg)
 
 ### Gateway with 6-Element Wire Collinear Antenna (ISM 868 MHz v2.1) on Tripod
 
-- **Gateway + 6-Element Collinear Antenna (v2.1) on Tripod — View 1:** `![Gateway with 6-Element Collinear Antenna v2.1 on Tripod View 1](assets/gateway-collinear-01.jpg)`
-- **Gateway + 6-Element Collinear Antenna (v2.1) on Tripod — View 2:** `![Gateway with 6-Element Collinear Antenna v2.1 on Tripod View 2](assets/gateway-collinear-02.jpg)`
+- **Gateway + 6-Element Collinear Antenna (v2.1) on Tripod — View 1:**
+
+![Gateway with 6-Element Collinear Antenna v2.1 on Tripod View 1](assets/gateway-collinear-01.jpg)
+
+- **Gateway + 6-Element Collinear Antenna (v2.1) on Tripod — View 2:**
+- 
+![Gateway with 6-Element Collinear Antenna v2.1 on Tripod View 2](assets/gateway-collinear-02.jpg)
 
 ---
 
@@ -136,7 +146,7 @@ For field and test deployments in the **EU / ISM 868 MHz** band, the gateway is 
 
 - **Design & Band:** Multi-element (6-element) wire collinear geometry with phasing coils tuned for the **868 MHz ISM** band, tested/mounted on a tripod for practical setup and evaluation.
 - **RF & Connection Notes:** Keep feedline/adapters properly matched to the **RP-SMA female** connector on the SenseCAP M1 V1.1 HAT, minimize cable loss, and position the tripod/antenna clear of immediate obstructions where possible.
-- **Antenna Article & Build Details:** Read the dedicated antenna article and build notes on the website: **[YOUR_COLLINEAR_ANTENNA_URL]**
+- **Antenna Article & Build Details:** Read the dedicated antenna article and build notes on the website: **https://sites.google.com/view/lora-lorawan/lora-lorawan/coil-phased-collinear-antenna-for-the-868-mhz-band**
 
 ---
 
