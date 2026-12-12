@@ -1,15 +1,21 @@
 # LoRaWAN Full-Stack Gateway (Raspberry Pi 5 + Seeed WM1302)
 
-> **Work in Progress (December 2026):** This repository is actively being organized, translated, and refined. Some configuration examples and step-by-step guides in `docs/` are still being uploaded and reviewed.
+> **Work in Progress (December 2026):** This repository is maintained as a technical companion to the main project website. Configuration files, gallery photos, and reference notes are being structured and updated progressively.
 
-A complete, self-hosted LoRaWAN gateway and IoT telemetry stack running on **Raspberry Pi 5** with a **Seeed WM1302** concentrator module. The project covers everything from low-level SPI radio packet forwarding to network management, time-series data storage, real-time dashboards, boot resilience, and virtual/hardware end-to-end validation.
+For complete articles, step-by-step walkthroughs, Italian guides, and additional LoRa/LoRaWAN resources, visit the main website: **[YOUR_WEBSITE_URL]**
 
-## Architecture & Data Pipeline
+---
 
-The architecture combines native hardware packet forwarding with a containerized data processing pipeline:
+## Project Overview
+
+This project implements a self-hosted **LoRaWAN Full-Stack Gateway** and IoT telemetry stack on a **Raspberry Pi 5 (8 GB)** with a **250 GB M.2 NVMe SSD** (over PCIe) and a **Seeed Studio WM1302 (SPI, EU868)** concentrator module.
+
+Rather than acting solely as a thin packet forwarder to a third-party cloud, the Raspberry Pi 5 runs the core LoRaWAN network server, time-series storage, telemetry ingestion, visualization, and remote access components locally using **Docker & Docker Compose**, alongside native/system services (`systemd`), **Tailscale** for secure remote reachability, **LWN-Simulator** for virtual load/pipeline testing, and a real hardware end node (**TTGO T3 v1.6 + BMP280**) for end-to-end validation.
+
+### Data & Control Pipeline
 
 ```text
-End Node (LoRa Radio, EU868)
+End Node (LoRa Radio, EU868: Real Node / LWN-Simulator)
    │
    ▼
 Seeed WM1302 Concentrator + Semtech Packet Forwarder (systemd)
@@ -25,24 +31,51 @@ ChirpStack Gateway Bridge ──► Mosquitto MQTT (:1883) ──► ChirpStack 
                                       │
                                       ▼
                                   Grafana (:3000)
-```
 
-- **ChirpStack v4:** Handles LoRaWAN MAC layer, OTAA/ABP device activation, and payload decoding.
-- **Mosquitto:** Acts as the central MQTT message broker.
-- **Telegraf:** Subscribes to ChirpStack application event topics (`application/+/device/+/event/+`) and writes parsed JSON metrics to InfluxDB.
-- **InfluxDB v2:** Time-series database storing historical radio metrics and sensor telemetry.
-- **Grafana:** Real-time visualization dashboards queried via Flux.
+[Tailscale Mesh / Remote Access] ──► Secure SSH, Web UIs & Management Access
+```
 
 ---
 
-## Hardware & Software Stack
+## Stack Components & Roles
 
-- **SBC:** Raspberry Pi 5 (Raspberry Pi OS 64-bit / Bookworm)
-- **LoRaWAN Concentrator:** Seeed WM1302 (SPI version, EU868)
-- **Radio HAL & Forwarder:** `sx1302_hal` (`lora_pkt_fwd`) managed via `systemd`
-- **Container Engine:** Docker & Docker Compose
-- **Core Services:** ChirpStack v4, PostgreSQL, Redis, Eclipse Mosquitto, InfluxDB v2, Telegraf, Grafana
-- **Testing & Simulation:** [UniCT-ARSLab/LWN-Simulator](https://github.com/UniCT-ARSLab/LWN-Simulator) (isolated ARM64 Docker build) & real hardware node (TTGO T3 v1.6 + BMP280)
+- **Compute & Storage:** Raspberry Pi 5 (8 GB RAM, Raspberry Pi OS 64-bit) with NVMe SSD via bottom PCIe HAT, official 27W USB-C PD power supply, and Raspberry Pi Active Cooler.
+- **LoRaWAN Concentrator & RF:** Seeed Studio WM1302 (SX1302 baseband + dual SX1250 front-end, SPI, EU868) mounted on SenseCAP M1 V1.1 HAT (with RP-SMA female connector), paired with a 6-element wire collinear antenna with phasing coils for the 868 MHz ISM band (v2.1).
+- **Packet Forwarding (`systemd`):** Native packet forwarder (`lora_pkt_fwd`) with reset pin handling and `systemd` unit management.
+- **Container Runtime (`Docker & Docker Compose`):** Orchestrates the core backend and telemetry stack cleanly and reproducibly.
+- **LoRaWAN & Messaging (`ChirpStack v4` + `Mosquitto`):** ChirpStack Gateway Bridge, ChirpStack v4 Network/Application Server, PostgreSQL, Redis, and Eclipse Mosquitto MQTT broker.
+- **Telemetry & Visualization (`Telegraf` + `InfluxDB v2` + `Grafana`):** Telegraf subscribes to ChirpStack MQTT topics, writes time-series metrics to InfluxDB v2, and feeds Grafana dashboards.
+- **Remote Networking (`Tailscale`):** Enables secure remote access to the gateway over an encrypted mesh network without exposing management ports directly to the public internet.
+- **Simulation & Hardware Testing (`LWN-Simulator` + Real Node):** Isolated ARM64 Dockerized **LWN-Simulator** (`UniCT-ARSLab/LWN-Simulator`) for synthetic/virtual node traffic and pipeline stress testing, plus a real **TTGO T3 v1.6 + BMP280** sensor node for over-the-air end-to-end verification.
+
+---
+
+## Website Guide Structure (Parts 1, 2 & 3 — Phases 0 to 10)
+
+The full project write-up on the website is divided into **three main pages** covering **Phases 0 through 10**:
+
+### Part 1: Phases 0–2 — Hardware Selection, OS/SPI Setup & ChirpStack v4 Stack
+**Website Link:** **[YOUR_PART_1_URL]**
+
+- **Phase 0 — Hardware Analysis & Selection:** Raspberry Pi 5 (8 GB) vs. RAM/storage/power/cooling choices, NVMe SSD vs. microSD reliability, Seeed WM1302 (SX1302 + dual SX1250, EU868) datasheet notes, and RP-SMA female connector awareness.
+- **Phase 1 — Hardware Assembly & Packet Forwarder:** Physical assembly, SPI interface enablement, reset pin script, and packet forwarder (`lora_pkt_fwd`) setup and verification.
+- **Phase 2 — ChirpStack v4 Docker Stack:** Deploying ChirpStack v4, Gateway Bridge, Mosquitto, PostgreSQL, and Redis via Docker Compose, plus gateway provisioning and initial checks.
+
+### Part 2: Phases 3–7 — Telemetry Pipeline, Resilience, Tailscale & LWN-Simulator
+**Website Link:** **[YOUR_PART_2_URL]**
+
+- **Phase 3 — InfluxDB v2, Telegraf & Grafana:** Adding time-series storage, MQTT-to-InfluxDB ingestion with Telegraf, payload decoding, and Grafana dashboards.
+- **Phase 4 — Boot Resilience & Service Management:** Configuring Docker restart policies (`unless-stopped`) and `systemd` units so services recover automatically after power loss or reboots.
+- **Phase 5 — Remote Access with Tailscale:** Setting up Tailscale for secure remote connectivity, diagnostics, and management.
+- **Phase 6 — Virtual Testing with LWN-Simulator:** Building and running LWN-Simulator in an isolated ARM64 Docker setup to simulate end-node traffic, test decoders/dashboards, and manage standby/cleanup.
+- **Phase 7 — Backup & Maintenance Workflows:** Backing up configurations, volumes, and project files (e.g., SFTP / archive routines).
+
+### Part 3: Phases 8–10 — End-to-End Real Node Validation, Tuning & Field Scaling
+**Website Link:** **[YOUR_PART_3_URL]**
+
+- **Phase 8 — End-to-End Real Hardware Test:** Over-the-air validation using a real **TTGO T3 v1.6 + BMP280** node, inspecting radio/packet logs, MQTT JSON payloads, and live Grafana telemetry.
+- **Phase 9 — RF & Antenna Pairing (6-Element Collinear v2.1):** Pairing the gateway with the 6-element wire collinear antenna with phasing coils for the 868 MHz ISM band (v2.1) on a tripod, connectors/adapters, and placement considerations.
+- **Phase 10 — Operational Hardening, Monitoring & Next Steps:** Ongoing health checks, log/metric monitoring, security hygiene (replacing lab defaults), and future expansion ideas.
 
 ---
 
@@ -51,68 +84,68 @@ ChirpStack Gateway Bridge ──► Mosquitto MQTT (:1883) ──► ChirpStack 
 ```text
 lorawan-gateway-fullstack-pi5/
 ├── README.md
-├── README.it.md
 ├── LICENSE
 ├── .gitignore
-├── configs/
-│   ├── chirpstack-stack/
-│   │   ├── docker-compose.example.yml
-│   │   └── telegraf/
-│   │       └── telegraf.example.conf
-│   ├── lwn-simulator/
-│   │   ├── Dockerfile
-│   │   └── docker-compose.yml
-│   ├── systemd/
-│   │   └── lora-pkt-fwd.service
-│   └── codecs/
-│       └── sim-env-sensor-decoder.js
-└── docs/
-    ├── 00-prerequisites-and-os-setup.md
-    ├── 01-hardware-and-packet-forwarder.md
-    ├── 02-chirpstack-docker-setup.md
-    ├── 03-influxdb-telegraf-grafana.md
-    ├── 04-systemd-resilience.md
-    ├── 05-lwn-simulator-testing.md
-    ├── 06-end-to-end-real-node-test.md
-    └── 07-backup-sftp.md
+├── assets/
+│   ├── gateway-01.jpg
+│   ├── gateway-02.jpg
+│   ├── gateway-collinear-01.jpg
+│   └── gateway-collinear-02.jpg
+└── configs/
+    ├── chirpstack-stack/
+    │   ├── docker-compose.example.yml
+    │   └── telegraf/
+    │       └── telegraf.example.conf
+    ├── lwn-simulator/
+    │   ├── Dockerfile
+    │   └── docker-compose.yml
+    ├── systemd/
+    │   └── lora-pkt-fwd.service
+    └── codecs/
+        └── sim-env-sensor-decoder.js
 ```
+
+*(Note: You can also keep any additional reference notes or diagrams inside `assets/` or `docs/` as needed while keeping the repository focused as a companion to the website.)*
 
 ---
 
-## Deployment Roadmap
+## Configuration Files (`configs/`)
 
-Follow the step-by-step guides inside the `docs/` directory:
+- **`configs/chirpstack-stack/docker-compose.example.yml`:** Docker Compose template for the ChirpStack v4, MQTT, InfluxDB v2, Telegraf, and Grafana stack.
+- **`configs/chirpstack-stack/telegraf/telegraf.example.conf`:** Telegraf configuration subscribing to ChirpStack MQTT application events and writing metrics to InfluxDB v2.
+- **`configs/lwn-simulator/Dockerfile` & `configs/lwn-simulator/docker-compose.yml`:** Isolated ARM64 container build and compose setup for LWN-Simulator.
+- **`configs/systemd/lora-pkt-fwd.service`:** `systemd` service unit for running and supervising the LoRa packet forwarder.
+- **`configs/codecs/sim-env-sensor-decoder.js`:** Payload decoder function for parsing sensor telemetry in ChirpStack.
 
-0. **Prerequisites & OS Setup** (`docs/00-prerequisites-and-os-setup.md`)
-   System updates, SSH/network setup, SPI interface activation, and base dependencies on Raspberry Pi 5.
-1. **Hardware Setup & Packet Forwarder** (`docs/01-hardware-and-packet-forwarder.md`)
-   `libgpiod` / `sx1302_hal` compilation, reset pin script, and Semtech UDP forwarder setup.
-2. **ChirpStack v4 Docker Stack** (`docs/02-chirpstack-docker-setup.md`)
-   Deploying ChirpStack, Gateway Bridge, Mosquitto, PostgreSQL, and Redis via Docker Compose, plus registering the physical gateway.
-3. **Historical Storage & Visualization** (`docs/03-influxdb-telegraf-grafana.md`)
-   Integrating InfluxDB v2, Telegraf, and Grafana into the Docker stack, configuring Flux queries, and verifying the MQTT-to-Grafana pipeline.
-4. **Boot Resilience** (`docs/04-systemd-resilience.md`)
-   Configuring Docker restart policies (`unless-stopped`) and `systemd` services so the gateway recovers automatically after power loss or reboots.
-5. **Virtual Load & Pipeline Testing with LWN-Simulator** (`docs/05-lwn-simulator-testing.md`)
-   Building an isolated ARM64 Docker image for LWN-Simulator, simulating OTAA end nodes with live payload updates, inspecting Grafana time-series graphs, and standby/uninstall procedures.
-6. **End-to-End Validation with Real Hardware** (`docs/06-end-to-end-real-node-test.md`)
-   Testing the full physical radio chain using a TTGO T3 v1.6 + BMP280 end node, monitoring `journald` radio logs, and filtering MQTT JSON streams with `jq`.
-7. **Local SFTP Backup** (`docs/07-backup-sftp.md`)
-   Backing up project directories and configurations to a local PC using FileZilla over SFTP.
+> **Security & Lab Defaults Notice:** Sample IP addresses, passwords, API tokens, and keys in `.example` files are local lab placeholders. Always replace default credentials, tokens, and network settings with strong secrets before production or exposed use.
 
 ---
 
-## Security & Lab Defaults Notice
+## Photo Gallery
 
-The IP addresses (e.g., `192.168.50.46`), default passwords (e.g., `admin123`), and API tokens (e.g., `lorawan-influx-admin-token-2026`) shown across the guides and `.example` configuration files are **local lab placeholders**. Replace all credentials, tokens, and network bindings with strong secrets before deploying in a production or internet-exposed environment.
+### Gateway LoRaWAN Full-Stack (Raspberry Pi 5 + Seeed WM1302)
 
-## Related Projects & Credits
+- **Gateway Setup — View 1:** `![Gateway LoRaWAN Full-Stack View 1](assets/gateway-01.jpg)`
+- **Gateway Setup — View 2:** `![Gateway LoRaWAN Full-Stack View 2](assets/gateway-02.jpg)`
 
-- **Real End Node Companion Project:** LoRaWAN End Node based on LilyGO TTGO T3 v1.6 + BMP280 (Cayenne LPP / LMIC).
-- **LoRaWAN Simulator:** [LWN-Simulator](https://github.com/UniCT-ARSLab/LWN-Simulator) developed by ARSLab, University of Catania.
+### Gateway with 6-Element Wire Collinear Antenna (ISM 868 MHz v2.1) on Tripod
 
-## License
+- **Gateway + 6-Element Collinear Antenna (v2.1) on Tripod — View 1:** `![Gateway with 6-Element Collinear Antenna v2.1 on Tripod View 1](assets/gateway-collinear-01.jpg)`
+- **Gateway + 6-Element Collinear Antenna (v2.1) on Tripod — View 2:** `![Gateway with 6-Element Collinear Antenna v2.1 on Tripod View 2](assets/gateway-collinear-02.jpg)`
 
-This project is released under the [MIT License](LICENSE).
+---
 
-```
+## Antenna Pairing: 6-Element Wire Collinear Antenna with Phasing Coils (ISM 868 MHz v2.1)
+
+For field and test deployments in the **EU / ISM 868 MHz** band, the gateway is paired with a **6-element wire collinear antenna with phasing coils for the 868 MHz ISM band (v2.1)** mounted on a tripod:
+
+- **Design & Band:** Multi-element (6-element) wire collinear geometry with phasing coils tuned for the **868 MHz ISM** band, tested/mounted on a tripod for practical setup and evaluation.
+- **RF & Connection Notes:** Keep feedline/adapters properly matched to the **RP-SMA female** connector on the SenseCAP M1 V1.1 HAT, minimize cable loss, and position the tripod/antenna clear of immediate obstructions where possible.
+- **Antenna Article & Build Details:** Read the dedicated antenna article and build notes on the website: **[YOUR_COLLINEAR_ANTENNA_URL]**
+
+---
+
+## Credits & License
+
+- **LoRaWAN Simulator:** [UniCT-ARSLab/LWN-Simulator](https://github.com/UniCT-ARSLab/LWN-Simulator) by ARSLab, University of Catania.
+- **License:** Released under the [MIT License](LICENSE).
