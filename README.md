@@ -106,6 +106,8 @@ lorawan-gateway-fullstack-pi5/
         └── lora-pkt-fwd.service
 ```
 
+- **`.gitignore`:** Root Git ignore file preventing OS/editor artifacts, local logs/temporary files, and local secret/environment overrides from being committed.
+
 ---
 
 ## Configuration Files (`configs/`) & Live Pi 5 Paths
