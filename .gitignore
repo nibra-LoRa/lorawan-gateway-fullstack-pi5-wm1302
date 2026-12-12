@@ -1,0 +1,28 @@
+# ============================================================================
+# Project:     LoRaWAN Full-Stack Gateway (Raspberry Pi 5 + Seeed WM1302)
+# File:        .gitignore
+# Description: Ignores OS/editor temporary files, logs, and local secret
+#              overrides in the repository working tree
+# Author:      nibra-lora
+# Website:     https://sites.google.com/view/lora-lorawan/home-page
+# Release:     v1.0 (December 2026)
+# License:     MIT
+# ============================================================================
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Local logs and temporary artifacts
+*.log
+*.tmp
+tmp/
+
+# Local secret / environment overrides (keep *.example.* tracked)
+.env
+*.secret
+*.key
+*.pem
